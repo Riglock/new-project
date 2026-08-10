@@ -511,11 +511,12 @@ restart_comfyui() {
 
   if command -v supervisorctl >/dev/null 2>&1; then
     supervisor_status="$(supervisorctl status comfyui 2>&1 || true)"
-    if printf '%s' "$supervisor_status" | grep -q '^comfyui'; then
-      supervisorctl restart comfyui >/dev/null 2>&1 \
-        || supervisorctl start comfyui >/dev/null 2>&1 \
-        || return 1
-      return 0
+    if printf '%s' "$supervisor_status" | grep -Eq '^comfyui[[:space:]]+RUNNING'; then
+      if supervisorctl restart comfyui >/dev/null 2>&1 \
+        && supervisorctl status comfyui 2>/dev/null \
+          | grep -Eq '^comfyui[[:space:]]+RUNNING'; then
+        return 0
+      fi
     fi
   fi
 
