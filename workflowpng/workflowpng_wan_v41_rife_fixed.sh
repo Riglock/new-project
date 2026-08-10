@@ -3,7 +3,7 @@ set -Eeuo pipefail
 IFS=$'\n\t'
 umask 077
 
-readonly INSTALLER_VERSION="wan-v12-rife-compat-20260810"
+readonly INSTALLER_VERSION="wan-v13-rife-compat-20260810"
 readonly WORKFLOW_ID="workflowpng-wan-v40"
 readonly BASE_URL="https://gist.githubusercontent.com/Riglock/628bfdee8b723a3986cf29e08a7e8f7f/raw/57d5d6be321d9942e48179487ac97cac375915d5/wan5"
 readonly BASE_SHA256="d49376f7164a6c4d720b50733e27834b39e5ad43b9423d794322e05af539265d"
@@ -50,7 +50,7 @@ mkdir -p "$WORKSPACE_DIR"
 READY_MARKER="$WORKSPACE_DIR/.workflowpng_wan_v40_ready.json"
 PENDING_MARKER="$WORKSPACE_DIR/.workflowpng_wan_v40_ready.json.part"
 printf '%s\n' \
-  '{"workflow_id":"workflowpng-wan-v40","installer_version":"wan-v12-rife-compat-20260810","ready":false,"models_verified":false,"comfyui_ready":false,"rife_smoke_test":false}' \
+  '{"workflow_id":"workflowpng-wan-v40","installer_version":"wan-v13-rife-compat-20260810","ready":false,"models_verified":false,"comfyui_ready":false,"rife_smoke_test":false}' \
   > "$PENDING_MARKER"
 mv -f -- "$PENDING_MARKER" "$READY_MARKER"
 
@@ -540,7 +540,7 @@ restart_comfyui() {
   fi
   nohup "$PYTHON_BIN" main.py --listen 0.0.0.0 --port 8188 \
     --disable-auto-launch --enable-cors-header --disable-dynamic-vram \
-    > "$log_file" 2>&1 &
+    9>&- > "$log_file" 2>&1 &
 }
 
 log "Reiniciando solo ComfyUI para activar la compatibilidad..."
@@ -716,7 +716,7 @@ else:
 
 marker = {
     "workflow_id": "workflowpng-wan-v40",
-    "installer_version": "wan-v12-rife-compat-20260810",
+    "installer_version": "wan-v13-rife-compat-20260810",
     "ready": True,
     "models_verified": True,
     "comfyui_ready": True,
