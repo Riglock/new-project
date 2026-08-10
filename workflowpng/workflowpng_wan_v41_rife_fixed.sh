@@ -9,6 +9,7 @@ readonly BASE_URL="https://gist.githubusercontent.com/Riglock/628bfdee8b723a3986
 readonly BASE_SHA256="d49376f7164a6c4d720b50733e27834b39e5ad43b9423d794322e05af539265d"
 readonly RIFE47_SHA256="6a8a825ab2750558bdd20dcced386fd82b7222c7ba58c11d3b611d9c44f1be63"
 readonly RIFE49_SHA256="e55fd00f3cc184e3c65961f4bb827a9da022e78eed36b055242c0ac30000d533"
+readonly SIDESEX_SHA256="5f8c93c88d810a2cb98be1725f5dc5afdd1b2420806d71cc3887053ef649355e"
 
 log() {
   printf '[WorkflowPNG %s] %s\n' "$INSTALLER_VERSION" "$*"
@@ -368,7 +369,7 @@ ensure_model() {
 
   rm -f -- "$staging"
   curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
-    --retry 5 --connect-timeout 20 --max-time 300 \
+    --retry 5 --connect-timeout 20 --max-time 1800 \
     "$source_url" -o "$staging"
   actual="$(sha256sum "$staging" | awk '{print $1}')"
   [ "$actual" = "$expected_sha" ] \
@@ -388,6 +389,16 @@ ensure_model \
   "https://github.com/Fannovel16/ComfyUI-Frame-Interpolation/releases/download/models/rife49.pth" \
   "$RIFE49_SHA256" \
   "RIFE 4.9"
+
+# workflow_api_lora2.json usa este LoRA, pero el comando maestro original no
+# lo aprovisionaba. Se fija tanto la revision del repositorio como el hash del
+# artefacto para que cualquier alquiler pueda ejecutar los cinco workflows.
+mkdir -p models/loras/wan
+ensure_model \
+  "models/loras/wan/P001-SideSex-Wan-i2v-v10-000010_converted.safetensors" \
+  "https://huggingface.co/DAKARA555/side/resolve/5a6d5d7053b53351635af13ae1e31641edd9b9b7/P001-SideSex-Wan-i2v-v10-000010_converted.safetensors" \
+  "$SIDESEX_SHA256" \
+  "SideSex Wan I2V LoRA"
 
 # El nodo final `RIFE VFI` de ComfyUI-Frame-Interpolation usa su propio
 # contenedor de checkpoints. Se enlazan los mismos bytes ya verificados para
